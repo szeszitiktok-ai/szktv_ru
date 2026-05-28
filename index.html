@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 0612 12 02 – Informatikai rendszer- és alkalmazás-üzemeltető technikus | Alapismeretek</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f0f2f5;color:#1a1a1a}
+.top-bar{background:#0f1e3d;color:#fff;padding:14px 24px}
+.top-bar h1{font-size:18px;font-weight:700}
+.top-bar p{font-size:13px;opacity:.7;margin-top:2px}
+.wrap{max-width:780px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.sbar{display:flex;gap:10px;margin:1.25rem 0;flex-wrap:wrap;align-items:center}
+.pbar{flex:1;min-width:180px;height:8px;background:#ddd;border-radius:4px}
+.pfill{height:8px;background:#1e5fa8;border-radius:4px;transition:width .4s}
+.pill{font-size:13px;padding:4px 14px;border-radius:20px;font-weight:600;white-space:nowrap}
+.ok{background:#d4edda;color:#1a6b30}.no{background:#f8d7da;color:#8b1a1a}.rem{background:#e2e8f0;color:#3a4a5a}
+.card{background:#fff;border:1px solid #dce3ed;border-radius:10px;padding:1.5rem;margin-bottom:1.25rem}
+.qnum{font-size:12px;font-weight:700;color:#1e5fa8;letter-spacing:.5px;margin-bottom:8px;text-transform:uppercase}
+.qtext{font-size:17px;line-height:1.6;margin-bottom:1rem;color:#1a1a1a}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border:1.5px solid #dce3ed;border-radius:8px;cursor:pointer;font-size:16px;user-select:none;transition:background .12s}
+.opt:hover:not(.locked){background:#f0f4fb;border-color:#b0c4e0}
+.opt.correct{background:#d4edda;border-color:#3a9e5f;color:#1a5c2a;font-weight:600}
+.opt.wrong{background:#f8d7da;border-color:#d9534f;color:#7a1a1a;font-weight:600}
+.opt.reveal{background:#d4edda;border-color:#3a9e5f;color:#1a5c2a;opacity:.65}
+.oic{font-size:15px;width:22px;flex-shrink:0;text-align:center;margin-top:1px}
+.exp{margin-top:14px;border-radius:8px;overflow:hidden;display:none}
+.exp.show{display:block}
+.exph{padding:10px 16px;font-size:14px;font-weight:700}
+.exp.eok .exph{background:#d4edda;color:#1a5c2a}
+.exp.eno .exph{background:#f8d7da;color:#7a1a1a}
+.expb{padding:12px 16px;font-size:14px;color:#333;line-height:1.75;background:#f7f9fc;border-top:1px solid #dce3ed}
+.expb .ws{margin-top:10px;padding-top:10px;border-top:1px dashed #ccc;font-size:13px;color:#444}
+.result{text-align:center;padding:2.5rem 1.5rem;background:#fff;border:1px solid #dce3ed;border-radius:10px;margin-top:1.5rem;display:none}
+.result h2{font-size:26px;font-weight:700;margin-bottom:10px}
+.result p{color:#555;font-size:16px}
+.rbtn{margin-top:1.5rem;padding:12px 32px;border:1.5px solid #aaa;border-radius:8px;background:transparent;color:#333;cursor:pointer;font-size:15px;font-weight:600}
+.rbtn:hover{background:#f0f0f0}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <h1>5 0612 12 02 – Informatikai rendszer- és alkalmazás-üzemeltető technikus</h1>
+  <p>I. tesztfeladatsor – Alapismeretek | 40 kérdés | 80 pont</p>
+</div>
+<div class="wrap">
+  <div class="sbar">
+    <div class="pbar"><div class="pfill" id="prog" style="width:0%"></div></div>
+    <span class="pill ok" id="sc-ok">0 helyes</span>
+    <span class="pill no" id="sc-no">0 helytelen</span>
+    <span class="pill rem" id="sc-rem">40 maradt</span>
+  </div>
+  <div id="qlist"></div>
+  <div class="result" id="result">
+    <h2 id="rtitle"></h2><p id="rsub"></p>
+    <button class="rbtn" onclick="restart()">↺ Újrakezdés</button>
+  </div>
+</div>
+<script>
+var QS=[
+  {q:'Melyik alkatrész tárol elektromos töltést?',
+   opts:['Ellenállás','Tekercs','Dióda','Kondenzátor'],ans:3,
+   exp:'A <strong>kondenzátor</strong> két egymással szemben lévő vezető lap között elektromos töltést tárol. Elektronikus áramkörökben szűrésre, simításra és energiatárolásra használják.',
+   wrong_exp:'<strong>Ellenállás:</strong> áramot korlátoz, nem tárol töltést. <strong>Tekercs (induktivitás):</strong> mágneses teret tárol, nem elektromos töltést. <strong>Dióda:</strong> egyirányban vezet, töltést nem tárol.'},
+
+  {q:'Mi az Ohm törvény helyes képlete?',
+   opts:['U = R * I','I = P * U','R = U * P','U = I / R'],ans:0,
+   exp:'Az Ohm-törvény: <strong>U = R × I</strong> (feszültség = ellenállás × áram). Ebből következik: I = U/R és R = U/I.',
+   wrong_exp:'<strong>I = P * U:</strong> helytelen (P = U × I a teljesítmény képlete, nem az Ohm-törvény). <strong>R = U * P:</strong> nem érvényes összefüggés. <strong>U = I / R:</strong> fordítva áll — a helyes alak U = R × I.'},
+
+  {q:'Melyik nyílt forráskódú operációs rendszer?',
+   opts:['Windows','Linux','macOS','iOS'],ans:1,
+   exp:'A <strong>Linux</strong> kernel nyílt forráskódú (open source), a GNU General Public License alatt érhető el. Bárki megtekintheti, módosíthatja és terjesztheti a forráskódját.',
+   wrong_exp:'<strong>Windows:</strong> Microsoft zárt forráskódú rendszer. <strong>macOS:</strong> Apple zárt forráskódú, bár Unix alapú. <strong>iOS:</strong> Apple zárt forráskódú mobil OS.'},
+
+  {q:'Melyik paranccsal listázható egy könyvtár tartalma Windows parancssorban?',
+   opts:['dir','ls','list','show'],ans:0,
+   exp:'Windowsban a <code><strong>dir</strong></code> parancs listázza az aktuális könyvtár tartalmát (fájlok, almappák, dátumok, méretek).',
+   wrong_exp:'<strong>ls:</strong> Linux/Unix parancs, Windowsban nem működik (csak PowerShellben alias-ként). <strong>list / show:</strong> nem létező Windows parancssor parancsok.'},
+
+  {q:'Melyik parancs töröl egy fájlt Linuxban?',
+   opts:['cp','rm','mv','del'],ans:1,
+   exp:'A <code><strong>rm</strong></code> (remove) parancs töröl fájlokat Linuxban. Pl. <code>rm fájl.txt</code>. Könyvtárat <code>rm -r</code> kapcsolóval lehet törölni.',
+   wrong_exp:'<strong>cp:</strong> fájl másolása. <strong>mv:</strong> fájl áthelyezése/átnevezése. <strong>del:</strong> Windows parancssor törlési parancs, Linuxban nem érvényes.'},
+
+  {q:'Mi a BIOS/UEFI fő feladata?',
+   opts:['Hardver inicializálása és rendszerindítás','Grafikus felület biztosítása','Hálózati kapcsolatok kezelése','Vírusvédelem futtatása'],ans:0,
+   exp:'A <strong>BIOS/UEFI</strong> (Basic Input/Output System / Unified Extensible Firmware Interface) az alaplap firmware-je: bekapcsoláskor ellenőrzi és inicializálja a hardverelemeket (POST), majd elindítja az operációs rendszert.',
+   wrong_exp:'<strong>Grafikus felület:</strong> az OS feladata. <strong>Hálózatkezelés:</strong> az OS és hálózati stack feladata. <strong>Vírusvédelem:</strong> biztonsági szoftverek feladata — a BIOS-nak ehhez semmi köze.'},
+
+  {q:'Melyik alkatrész képes adatokat tárolni kikapcsolás után is?',
+   opts:['RAM','SSD','Cache memória','Regiszter'],ans:1,
+   exp:'Az <strong>SSD</strong> (Solid State Drive) nem felejtő (non-volatile) tároló: flash memóriát használ, ezért kikapcsolás után is megőrzi az adatokat.',
+   wrong_exp:'<strong>RAM:</strong> felejtő (volatile) memória — kikapcsoláskor az adatok elvesznek. <strong>Cache memória:</strong> szintén felejtő, a CPU gyorsítótára. <strong>Regiszter:</strong> a CPU-ban lévő ideiglenes tároló, szintén felejtő.'},
+
+  {q:'Melyik protokoll felelős az IP-cím kiosztásért?',
+   opts:['HTTP','FTP','DHCP','DNS'],ans:2,
+   exp:'A <strong>DHCP</strong> (Dynamic Host Configuration Protocol) automatikusan oszt ki IP-címeket és egyéb hálózati beállításokat (átjáró, DNS) a hálózatra csatlakozó eszközöknek.',
+   wrong_exp:'<strong>HTTP:</strong> weboldalak átvitele. <strong>FTP:</strong> fájlátvitel. <strong>DNS:</strong> domainnév → IP-cím fordítás. Egyik sem foglalkozik IP-cím kiosztással.'},
+
+  {q:'Az alábbiak közül melyik a legutolsó WiFi szabvány?',
+   opts:['802.11g','802.11n','802.11ax','802.11ac'],ans:2,
+   exp:'A <strong>802.11ax</strong> (Wi-Fi 6, illetve Wi-Fi 6E) a legújabb a felsoroltak közül. Megjelenési sorrendben: 802.11g (2003) → 802.11n/Wi-Fi 4 (2009) → 802.11ac/Wi-Fi 5 (2013) → 802.11ax/Wi-Fi 6 (2019).',
+   wrong_exp:'<strong>802.11g:</strong> 2003-as szabvány, max. 54 Mbps. <strong>802.11n:</strong> Wi-Fi 4, 2009. <strong>802.11ac:</strong> Wi-Fi 5, 2013 — közel van, de az ax (Wi-Fi 6) újabb.'},
+
+  {q:'Melyik paranccsal lehet új Git repository-t létrehozni?',
+   opts:['git start','git init','git new','git create'],ans:1,
+   exp:'A <code><strong>git init</strong></code> parancs inicializál egy új, üres Git repository-t az aktuális könyvtárban (létrehozza a rejtett <code>.git</code> mappát).',
+   wrong_exp:'<strong>git start / git new / git create:</strong> ezek nem létező Git parancsok. Az egyetlen helyes parancs az <code>git init</code>.'},
+
+  {q:'Melyik eszköz NEM csoportmunka támogatására szolgál?',
+   opts:['Slack','Trello','Photoshop','Microsoft Teams'],ans:2,
+   exp:'A <strong>Photoshop</strong> képszerkesztő szoftver, nem csoportmunka-eszköz. A Slack és Microsoft Teams kommunikációs platformok, a Trello projektmenedzsment eszköz.',
+   wrong_exp:'<strong>Slack:</strong> csapat üzenetküldő és együttműködési platform. <strong>Trello:</strong> kanban alapú feladatkezelő. <strong>Microsoft Teams:</strong> videókonferencia és csoportmunka platform. Mind a három csoportmunka-eszköz.'},
+
+  {q:'Mi történik, ha a LED-et fordított polaritással kötjük be?',
+   opts:['Erősebben világít','Nem világít','Hangot ad ki','Meghosszabbodik az élettartama'],ans:1,
+   exp:'A LED (Light Emitting Diode) egyirányban vezet. Fordított polaritás esetén <strong>nem világít</strong>, mert a dióda zárófeszültségbe kerül — az áram nem tud átfolyni rajta.',
+   wrong_exp:'<strong>Erősebben világít:</strong> hamis — fordítva egyáltalán nem vezet. <strong>Hangot ad ki:</strong> csak piezo-elemek adnak hangot. <strong>Élettartam nő:</strong> hamis, fordított polaritás hosszú távon megkárosíthatja, ha a zárófeszültséget meghaladja.'},
+
+  {q:'Melyik mérőeszköz szükséges egy ellenállás értékének méréséhez?',
+   opts:['Multiméter','Oszcilloszkóp','Spektrumanalizátor','Logikai analizátor'],ans:0,
+   exp:'A <strong>multiméter</strong> (digitális vagy analóg) képes mérni ellenállást (ohm mód), feszültséget és áramot egyaránt — ez az alapvető elektronikai mérőeszköz.',
+   wrong_exp:'<strong>Oszcilloszkóp:</strong> jelalakokat, feszültség-időfüggvényeket vizsgál. <strong>Spektrumanalizátor:</strong> frekvenciaspektrum mérésére való. <strong>Logikai analizátor:</strong> digitális jelek időzítésének vizsgálatára.'},
+
+  {q:'Mi a kernel szerepe?',
+   opts:['A hardver és a szoftver közötti kapcsolat biztosítása','A felhasználói felület megjelenítése','Az internetkapcsolat létrehozása','A vírusok elleni védekezés'],ans:0,
+   exp:'A <strong>kernel</strong> az operációs rendszer magja: közvetlenül kezeli a hardvert (CPU, memória, I/O), és interfészt biztosít a szoftverek számára rendszerhívásokon keresztül.',
+   wrong_exp:'<strong>Felhasználói felület:</strong> a shell/GUI feladata. <strong>Internet:</strong> a hálózati protokoll stack és driver feladata (amit a kernel menedzsel, de nem ő "hozza létre"). <strong>Vírusvédelem:</strong> biztonsági szoftverek feladata.'},
+
+  {q:'Hol találhatók a konfigurációs fájlok Linuxban?',
+   opts:['/bin','/etc','/usr','/var'],ans:1,
+   exp:'Linuxban a rendszer és alkalmazások konfigurációs fájljai a <strong>/etc</strong> könyvtárban találhatók (pl. /etc/hosts, /etc/network/interfaces, /etc/passwd).',
+   wrong_exp:'<strong>/bin:</strong> alapvető futtatható programok (ls, cp, rm stb.). <strong>/usr:</strong> felhasználói programok és könyvtárak. <strong>/var:</strong> változó adatok (naplók, ideiglenes fájlok).'},
+
+  {q:'Mi a SATA csatlakozó szerepe?',
+   opts:['Monitor csatlakoztatása','Hangszóró csatlakoztatása','Billentyűzet csatlakoztatása','Merevlemezek és SSD-k csatlakoztatása'],ans:3,
+   exp:'A <strong>SATA</strong> (Serial ATA) csatlakozó merevlemezek (HDD) és SATA SSD-k csatlakoztatására szolgál az alaplaphoz. Adatátviteli és tápellátási kábelt egyaránt tartalmaz.',
+   wrong_exp:'<strong>Monitor:</strong> HDMI, DisplayPort, VGA csatlakozókon. <strong>Hangszóró:</strong> audio jack vagy USB. <strong>Billentyűzet:</strong> USB vagy PS/2 csatlakozón. A SATA kizárólag tárolóeszközökre vonatkozik.'},
+
+  {q:'Hány bites az IPv6 cím?',
+   opts:['32 bit','128 bit','64 bit','256 bit'],ans:1,
+   exp:'Az <strong>IPv6</strong> cím <strong>128 bites</strong>, hexadecimálisan nyolc 16 bites csoportban írják fel (pl. 2001:0db8:85a3:0000:0000:8a2e:0370:7334). Ez ~3,4×10³⁸ egyedi cím.',
+   wrong_exp:'<strong>32 bit:</strong> az IPv4 cím hossza (~4,3 milliárd cím). <strong>64 bit:</strong> az IPv6 cím hálózati részének hossza. <strong>256 bit:</strong> nem létező IP-cím hossz.'},
+
+  {q:'Melyik DoS támadás jellemzője?',
+   opts:['Adatok titkosítása váltságdíjért','Fájlok törlése','A szolgáltatás megbénítása túlterheléssel','Felhasználói azonosítók lopása'],ans:2,
+   exp:'A <strong>DoS</strong> (Denial of Service) támadás célja a szolgáltatás elérhetetlenné tétele — a célrendszert hatalmas forgalommal árasztják el, hogy az ne tudja kiszolgálni a valódi felhasználókat.',
+   wrong_exp:'<strong>Adatok titkosítása váltságdíjért:</strong> ransomware jellemzője. <strong>Fájlok törlése:</strong> romboló malware jellemzője. <strong>Azonosítók lopása:</strong> adathalászat (phishing) jellemzője.'},
+
+  {q:'Melyik HTML elem jelöli a legnagyobb címsort?',
+   opts:['&lt;h6&gt;','&lt;p&gt;','&lt;h1&gt;','&lt;title&gt;'],ans:2,
+   exp:'A <strong>&lt;h1&gt;</strong> a legnagyobb (legfontosabb) fejléc elem HTML-ben. A fejlécek h1-től h6-ig mennek, ahol h1 a legnagyobb, h6 a legkisebb.',
+   wrong_exp:'<strong>&lt;h6&gt;:</strong> a legkisebb fejléc szint. <strong>&lt;p&gt;:</strong> bekezdés (paragraph), nem fejléc. <strong>&lt;title&gt;:</strong> a böngésző fülén megjelenő oldal cím — nem látható a lapon belül fejlécként.'},
+
+  {q:'Mi a Bootstrap?',
+   opts:['Reszponzív webfejlesztési keretrendszer','Vírusirtó program','Szövegszerkesztő','Grafikai fájl kiterjesztése'],ans:0,
+   exp:'A <strong>Bootstrap</strong> nyílt forráskódú CSS/JavaScript keretrendszer, amely segít gyorsan, reszponzív (mobilbarát) weboldalakat készíteni előre megírt stílusokkal és komponensekkel.',
+   wrong_exp:'<strong>Vírusirtó / szövegszerkesztő / grafikai kiterjesztés:</strong> ezek mind tévesek. A Bootstrap kizárólag frontend webfejlesztési eszköz.'},
+
+  {q:'Mit jelent a phishing?',
+   opts:['Jelszó titkosítása','Tűzfal konfigurálása','Hálózat virtualizálása','Adathalász csalás'],ans:3,
+   exp:'A <strong>phishing</strong> (adathalászat) olyan megtévesztéses támadás, amelyben a támadó megbízható személynek vagy szervezetnek adja ki magát (pl. hamis e-mail, weboldal), hogy érzékeny adatokat (jelszó, bankkártyaszám) szerezzen meg.',
+   wrong_exp:'<strong>Jelszó titkosítása:</strong> az encryption feladata. <strong>Tűzfal konfigurálása:</strong> hálózatbiztonság, nem phishing. <strong>Hálózat virtualizálása:</strong> VPN/SDN témakör.'},
+
+  {q:'Egy 2 kΩ-os ellenálláson 12 V feszültség esik. Mennyi az átfolyó áram?',
+   opts:['6 mA','24 mA','6 A','24 A'],ans:0,
+   exp:'Ohm törvény: <strong>I = U / R = 12 V / 2000 Ω = 0,006 A = <strong>6 mA</strong></strong>.',
+   wrong_exp:'<strong>24 mA:</strong> ha valaki összeadja U+R helyett osztja. <strong>6 A:</strong> ha kΩ helyett Ω-mal számolnak (12/2=6 A, de az ellenállás 2000 Ω). <strong>24 A:</strong> ha szorzást végeznek osztás helyett (12×2=24).'},
+
+  {q:'Melyik IP cím jelöli a loopback címet?',
+   opts:['127.0.0.1','255.255.255.255','0.0.0.0','192.168.1.1'],ans:0,
+   exp:'A <strong>127.0.0.1</strong> a loopback (visszacsatolási) cím — a saját gépre mutat. A "localhost" domain erre az IP-re van feloldva. Hálózati kommunikáció tesztelésére és helyi szerverhívásokra használják.',
+   wrong_exp:'<strong>255.255.255.255:</strong> broadcast cím (minden állomásnak). <strong>0.0.0.0:</strong> "minden interfész" vagy "ismeretlen forrás". <strong>192.168.1.1:</strong> tipikus otthoni router LAN-cím, nem loopback.'},
+
+  {q:'Mi az alapértelmezett port a HTTPS protokoll esetén?',
+   opts:['80','443','22','21'],ans:1,
+   exp:'A <strong>HTTPS</strong> (titkosított HTTP) alapértelmezett portja a <strong>443</strong>. A HTTP portja 80, az SSH-é 22, az FTP-é 21.',
+   wrong_exp:'<strong>80:</strong> HTTP (titkosítatlan). <strong>22:</strong> SSH (biztonságos shell). <strong>21:</strong> FTP vezérlőcsatorna.'},
+
+  {q:'Mit jelent a kétfaktoros hitelesítés (2FA)?',
+   opts:['Két jelszó használata','Jelszó és felhasználónév ismétlése','Két PIN-kód használata','Két, egymástól független azonosítási tényező használata'],ans:3,
+   exp:'A <strong>2FA</strong> lényege, hogy két <em>különböző típusú</em> tényezőt kell megadni: pl. valami amit tudsz (jelszó) + valami amid van (SMS kód, authenticator app). Ez sokkal biztonságosabb, mint egyetlen jelszó.',
+   wrong_exp:'<strong>Két jelszó:</strong> ugyanolyan típusú tényező, nem jelent igazi 2FA biztonságot. <strong>Felhasználónév + jelszó ismétlése:</strong> ez is egyféle tényező. <strong>Két PIN:</strong> szintén azonos típusú tényező.'},
+
+  {q:'Mi az SQL injection?',
+   opts:['Hálózati csomagok túlterhelése','Adatbázis titkosítása','Felhasználói adatok titkosítása','Hackelési technika'],ans:3,
+   exp:'Az <strong>SQL injection</strong> egy webes biztonsági támadás: a támadó rosszindulatú SQL kódot szúr be egy beviteli mezőbe, hogy az alkalmazás adatbázisán jogosulatlan műveleteket hajtson végre (adatok olvasása, törlése, módosítása).',
+   wrong_exp:'<strong>Csomagok túlterhelése:</strong> DoS/DDoS jellemzője. <strong>Adatbázis titkosítása:</strong> ez biztonsági védelem, nem SQL injection. <strong>Felhasználói adatok titkosítása:</strong> encryption/hashing, nem SQL injection.'},
+
+  {q:'Melyik parancs mutatja meg Linuxban az aktív folyamatokat?',
+   opts:['ls','ps','df','du'],ans:1,
+   exp:'A <code><strong>ps</strong></code> (process status) parancs kilistázza az aktív folyamatokat. A <code>ps aux</code> az összes futó folyamatot részletesen mutatja.',
+   wrong_exp:'<strong>ls:</strong> könyvtár tartalmát listázza. <strong>df:</strong> (disk free) lemezterület-használatot mutat. <strong>du:</strong> (disk usage) egy könyvtár méretét mutatja.'},
+
+  {q:'Melyik IaaS szolgáltatás?',
+   opts:['Google Docs','Dropbox','Microsoft Azure VM','Slack'],ans:2,
+   exp:'A <strong>Microsoft Azure VM</strong> (virtuális gép) IaaS (Infrastructure as a Service) szolgáltatás — a felhasználó virtuális hardvert bérel (CPU, RAM, tárhely), saját maga telepíti az OS-t és szoftvereket.',
+   wrong_exp:'<strong>Google Docs:</strong> SaaS (szoftver mint szolgáltatás). <strong>Dropbox:</strong> SaaS (felhőalapú tárolás). <strong>Slack:</strong> SaaS (kommunikációs platform). Ezek kész szoftverek, nem infrastruktúra.'},
+
+  {q:'Mi a hypervisor?',
+   opts:['Operációs rendszer kernelje','Egy BIOS modul','Olyan szoftver, amely kezeli a virtuális gépeket','Grafikus felület'],ans:2,
+   exp:'A <strong>hypervisor</strong> (VMM – Virtual Machine Monitor) egy szoftverréteg, amely lehetővé teszi több virtuális gép egyidejű futtatását egyetlen fizikai hardveren. Pl. VMware ESXi, Microsoft Hyper-V, KVM.',
+   wrong_exp:'<strong>OS kernel:</strong> az operációs rendszer magja, nem hypervisor. <strong>BIOS modul:</strong> firmware komponens. <strong>Grafikus felület:</strong> GUI/desktop environment.'},
+
+  {q:'Mi a Gantt-diagram fő szerepe?',
+   opts:['Költségek kiszámítása','Kód optimalizálás','Adatbázis tervezés','Projekt ütemezés vizualizálása'],ans:3,
+   exp:'A <strong>Gantt-diagram</strong> projektmenedzsment eszköz: vízszintes sávok segítségével szemléltetni a feladatok ütemezését, időbeli egymásra épülését és határidőit.',
+   wrong_exp:'<strong>Költségszámítás:</strong> pénzügyi táblázatok, cost-breakdown struktúra. <strong>Kód optimalizálás:</strong> profiler eszközök. <strong>Adatbázis tervezés:</strong> ER-diagram, adatmodellező eszközök.'},
+
+  {q:'Melyik technológia támogatja a konténereket?',
+   opts:['Docker','Excel','Word','Wireshark'],ans:0,
+   exp:'A <strong>Docker</strong> a legelterjedtebb konténerizációs platform: lehetővé teszi alkalmazások és függőségeik izolált, hordozható konténerekben való futtatását.',
+   wrong_exp:'<strong>Excel / Word:</strong> irodai alkalmazások, semmi közük a konténerizációhoz. <strong>Wireshark:</strong> hálózati csomaganalizátor.'},
+
+  {q:'Mit jelent a brute force támadás?',
+   opts:['Felhasználók megtévesztése','Vírus rejtése e-mailben','Jelszó kitalálása minden lehetséges variáció kipróbálásával','Szerver leállítása'],ans:2,
+   exp:'A <strong>brute force</strong> (nyers erő) támadás során a támadó szisztematikusan kipróbálja az összes lehetséges jelszókombinációt, amíg a helyes egyezést meg nem találja. Automatizált eszközökkel másodpercenként millió kombinációt lehet tesztelni.',
+   wrong_exp:'<strong>Megtévesztés:</strong> social engineering / phishing. <strong>Vírus e-mailben:</strong> malware terjesztés. <strong>Szerver leállítása:</strong> DoS/DDoS támadás.'},
+
+  {q:'Milyen kimeneti feszültség NINCS egy ATX tápegység esetén?',
+   opts:['+24 V','+12 V','+5 V','+3,3 V'],ans:0,
+   exp:'Az ATX tápegység szabványos kimenetei: <strong>+12 V</strong>, <strong>+5 V</strong>, <strong>+3,3 V</strong> (és -12 V, +5 V standby). A <strong>+24 V</strong> nem szabványos ATX kimenet — a 24 tűs ATX csatlakozó nevében szerepel a 24, de ez a csatlakozó tüveinek száma, nem feszültség.',
+   wrong_exp:'<strong>+12 V:</strong> CPU, GPU, motorok tápellátása. <strong>+5 V:</strong> USB, régebbi alkatrészek. <strong>+3,3 V:</strong> modern chipek, RAM. Mind a három valódi ATX kimenet.'},
+
+  {q:'Némely videókártya esetén miért szükséges plusz tápellátás csatlakoztatása?',
+   opts:['A videókártya csak így tud egynél több monitort kezelni','A plusz tápcsatlakozó a memória bővítéséhez szükséges','Csak a hűtőventilátor működtetéséhez kell','A PCI Express foglalat önmagában nem tud elegendő teljesítményt biztosítani számára'],ans:3,
+   exp:'A PCI Express x16 foglalat legfeljebb <strong>75 W</strong> teljesítményt tud adni. A modern, nagy teljesítményű GPU-k 150–600+ W-ot igényelnek, ezért 6 vagy 8 tűs (PCIe) tápcsatlakozón keresztül közvetlenül a tápegységtől kapnak plusz áramot.',
+   wrong_exp:'<strong>Több monitor:</strong> ez a GPU-tól és a kimenetektől függ, nem a plusz tápcsatlakozótól. <strong>Memória bővítés:</strong> hamis. <strong>Csak ventilátor:</strong> hamis — az egész kártya fogyasztása miatt szükséges.'},
+
+  {q:'Melyik a legújabb USB generáció?',
+   opts:['USB4','USB 3.0','USB 3.2','USB 2.0'],ans:0,
+   exp:'Az <strong>USB4</strong> a legújabb szabvány (2019), amely akár 40 Gbps átviteli sebességet is biztosít, és Thunderbolt 3-mal kompatibilis. Megjelenési sorrendben: USB 2.0 → USB 3.0 → USB 3.2 → USB4.',
+   wrong_exp:'<strong>USB 3.0:</strong> 5 Gbps, 2008. <strong>USB 3.2:</strong> 20 Gbps, 2017. <strong>USB 2.0:</strong> 480 Mbps, 2000 — a legrégebbi a felsoroltak közül.'},
+
+  {q:'Számítógépek szerelése során milyen csavarhúzóra van szükségünk a legtöbb esetben?',
+   opts:['Laposfejű csavarhúzó','Torx csavarhúzó','Imbuszkulcs','Keresztfejű csavarhúzó (Phillips)'],ans:3,
+   exp:'A számítógép-szerelésben szinte kizárólag <strong>keresztfejű (Phillips) csavarokat</strong> használnak — az alaplap, a tápegység, a meghajtók és a ház csavarjai döntő többsége Phillips fejű.',
+   wrong_exp:'<strong>Laposfejű:</strong> régebbi elektronikában ritka esetben. <strong>Torx:</strong> egyes laptopokban és Dell szervereknél fordul elő. <strong>Imbuszkulcs:</strong> nem jellemző a számítógép-szerelésben.'},
+
+  {q:'Mi az UPS?',
+   opts:['Szünetmentes tápegység','Univerzális programozási szoftver','Ultra gyors processzor','USB port szabvány'],ans:0,
+   exp:'Az <strong>UPS</strong> (Uninterruptible Power Supply) <strong>szünetmentes tápegység</strong>: áramkimaradás esetén akkumulátorból biztosít áramot a csatlakoztatott eszközöknek, hogy biztonságosan le lehessen állítani a rendszert.',
+   wrong_exp:'<strong>Univerzális programozási szoftver / Ultra gyors processzor / USB port szabvány:</strong> mind tévesek. Az UPS kizárólag szünetmentes áramellátást jelent.'},
+
+  {q:'Hány érpár található az UTP kábelben?',
+   opts:['2','4','6','8'],ans:1,
+   exp:'Az UTP (Unshielded Twisted Pair) hálózati kábel <strong>4 csavart érpárt</strong> tartalmaz, összesen 8 eret. A Cat5e, Cat6 szabványos Ethernet kábelek mind így épülnek fel.',
+   wrong_exp:'<strong>2 érpár:</strong> régebbi telefonkábelekben volt ilyen. <strong>6 érpár (12 ér):</strong> nem szabványos UTP. <strong>8 érpár:</strong> az érpárok száma 4, az erek száma 8 — ez a gyakori félreértés.'},
+
+  {q:'Mi a T568B bekötés helyes sorrendje?',
+   opts:['Fehér-zöld, Zöld, Fehér-narancs, Kék, Fehér-kék, Narancs, Fehér-barna, Barna','Fehér-narancs, Narancs, Fehér-zöld, Kék, Fehér-kék, Zöld, Fehér-barna, Barna','Fehér-kék, Kék, Fehér-zöld, Narancs, Fehér-narancs, Zöld, Fehér-barna, Barna','Fehér-barna, Barna, Fehér-zöld, Kék, Fehér-kék, Zöld, Fehér-narancs, Narancs'],ans:1,
+   exp:'A <strong>T568B</strong> szabvány (legelterjedtebb Ethernet bekötés) sorrendje: <strong>1.Fehér-narancs, 2.Narancs, 3.Fehér-zöld, 4.Kék, 5.Fehér-kék, 6.Zöld, 7.Fehér-barna, 8.Barna</strong>.',
+   wrong_exp:'<strong>1. opció:</strong> ez a T568A szabvány sorrendje (zöld és narancs érpárok helye felcserélve). <strong>3-4. opció:</strong> helytelen sorrend, nem szabványos bekötés.'},
+
+  {q:'Mi az SFP?',
+   opts:['Speciális fájlrendszer protokoll','Számítógép processzorának hűtője','Cserélhető interfész modul','Szoftverfrissítési program'],ans:2,
+   exp:'Az <strong>SFP</strong> (Small Form-factor Pluggable) egy kis méretű, <strong>cserélhető hálózati interfész modul</strong>, amelyet switchekbe, routerekbe lehet csatlakoztatni. Különböző SFP modulokat lehet használni réz (RJ45) vagy optikai (LC) kapcsolathoz.',
+   wrong_exp:'<strong>Fájlrendszer protokoll:</strong> hamis. <strong>CPU hűtő:</strong> hamis. <strong>Szoftverfrissítés:</strong> hamis. Az SFP kizárólag egy fizikai hálózati interfész modul szabvány.'}
+];
+
+var answered=new Array(QS.length).fill(false);
+var scores=new Array(QS.length).fill(null);
+
+function updScore(){
+  var ok=scores.filter(function(s){return s===true;}).length;
+  var no=scores.filter(function(s){return s===false;}).length;
+  var rem=QS.length-ok-no;
+  document.getElementById('sc-ok').textContent=ok+' helyes';
+  document.getElementById('sc-no').textContent=no+' helytelen';
+  document.getElementById('sc-rem').textContent=rem+' maradt';
+  document.getElementById('prog').style.width=((ok+no)/QS.length*100)+'%';
+  if(ok+no===QS.length){
+    var r=document.getElementById('result');r.style.display='block';
+    var pct=Math.round(ok/QS.length*100),title,sub;
+    if(pct>=90){title='🎉 Kiváló! '+ok+'/40';sub='Szinte hibátlan — gratulálunk!';}
+    else if(pct>=70){title='👍 Jó munka! '+ok+'/40';sub='Szilárd tudás, érdemes átismételni a hibásakat.';}
+    else if(pct>=50){title='😊 Megfelelt: '+ok+'/40';sub='Az alapok megvannak, de van fejlődési lehetőség.';}
+    else{title='📚 '+ok+'/40 — Még tanulni kell!';sub='Nézd át a magyarázatokat és próbáld újra!';}
+    document.getElementById('rtitle').textContent=title;
+    document.getElementById('rsub').textContent=sub;
+    r.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+
+function showExp(qi,isOk){
+  var q=QS[qi],d=document.getElementById('exp-'+qi);
+  d.className='exp show '+(isOk?'eok':'eno');
+  var body=isOk?q.exp:q.wrong_exp+'<div class="ws">💡 <strong>Helyes válasz:</strong> '+q.exp+'</div>';
+  if(isOk&&q.wrong_exp)body+='<div class="ws"><strong>Miért tévesek a többi válaszok?</strong><br><br>'+q.wrong_exp+'</div>';
+  d.innerHTML='<div class="exph">'+(isOk?'✓ Helyes!':'✗ Helytelen')+'</div><div class="expb">'+body+'</div>';
+}
+
+function chkSingle(qi,oi){
+  if(answered[qi])return;
+  answered[qi]=true;
+  var q=QS[qi],opts=document.getElementById('opts-'+qi).querySelectorAll('.opt');
+  opts.forEach(function(o){o.classList.add('locked');});
+  var ok=oi===q.ans;
+  opts[oi].classList.add(ok?'correct':'wrong');
+  opts[oi].querySelector('.oic').textContent=ok?'✓':'✗';
+  if(!ok){opts[q.ans].classList.add('reveal');opts[q.ans].querySelector('.oic').textContent='✓';}
+  scores[qi]=ok;showExp(qi,ok);updScore();
+}
+
+function render(){
+  var list=document.getElementById('qlist');
+  list.innerHTML='';
+  QS.forEach(function(q,qi){
+    var card=document.createElement('div');
+    card.className='card';
+    var inner='<div class="qnum">'+( qi+1)+'. kérdés</div>';
+    inner+='<div class="qtext">'+q.q+'</div>';
+    inner+='<div class="opts" id="opts-'+qi+'">';
+    q.opts.forEach(function(o,oi){
+      var letter=String.fromCharCode(97+oi);
+      inner+='<div class="opt" onclick="chkSingle('+qi+','+oi+')" id="opt-'+qi+'-'+oi+'"><span class="oic">'+letter+')</span><span>'+o+'</span></div>';
+    });
+    inner+='</div><div class="exp" id="exp-'+qi+'"></div>';
+    card.innerHTML=inner;
+    list.appendChild(card);
+  });
+}
+
+function restart(){
+  answered=new Array(QS.length).fill(false);
+  scores=new Array(QS.length).fill(null);
+  document.getElementById('result').style.display='none';
+  updScore();render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+render();updScore();
+</script>
+</body>
+</html>
